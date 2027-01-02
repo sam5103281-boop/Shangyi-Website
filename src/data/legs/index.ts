@@ -146,7 +146,7 @@ export const legsArticles: LegsArticle[] = [
     "slug": "check-before-buying",
     "topic": "caregiver",
     "title": "幫家人買居家健康產品前，先做這幾個查證",
-    "excerpt": "看到產品說「改善腿腫」「促進循環」就想買給爸媽？先停一下，花十分鐘確認原因和來源。",
+    "excerpt": "看到廣告上的產品，就想買給爸媽？先停一下，花十分鐘確認原因和來源。",
     "image": "/education-legs/img/check-before-buying.webp",
     "hasPro": false
   },

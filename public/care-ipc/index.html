@@ -25,6 +25,7 @@
         <p class="mt-5 max-w-[52em] text-base leading-[1.85] opacity-85">
           氣壓腿套會用氣囊一緊一鬆地按壓小腿，專業上稱為「間歇性充氣加壓」（簡稱 IPC）。這一頁用三段動畫，帶您看懂三件事：氣囊怎麼按壓小腿、為什麼要由下往上、機器怎麼決定休息多久。
         </p>
+        <p class="mt-3 max-w-[52em] text-sm leading-[1.8] sy-muted">本頁只說明這類設備的運作方式，不代表使用效果。是否適合使用，請先詢問醫師或護理師。</p>
         <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
           <p class="flex items-center gap-2 text-lg font-semibold sy-primary"><span class="inline-block h-5 w-1.5 rounded-full sy-accent-bg"></span>一分鐘看懂</p>
           
@@ -318,7 +319,7 @@
 
         <div class="grid gap-x-10 gap-y-4 text-base leading-[1.85] opacity-90 md:grid-cols-2">
           <p>「間歇性」的意思是：不會一直緊緊束住小腿，而是壓一下、鬆一下，輪流進行。每次鬆開後，都會留一段休息時間。</p>
-          <p>使用時的感覺，是小腿被均勻地包住、慢慢變緊，再慢慢鬆開。機器會持續偵測氣囊的壓力，到達設定值就停止充氣，不會越壓越緊。</p>
+          <p>使用時的感覺，是小腿被均勻地包住、慢慢變緊，再慢慢鬆開。機器到達設定的壓力就會停止充氣。</p>
         </div>
       </div>
     </section>
@@ -770,12 +771,12 @@
                         </div>
                         <p id="a3-cyc-note" class="text-xs leading-relaxed sy-muted">之後每一輪壓完，都休息同樣長的時間再開始；不再重新量，壓力也不變。</p>
                       </div>
-                      <div id="a3-comp-box" class="hidden space-y-2 border-t sy-border pt-3">
-                        <div class="flex flex-wrap items-baseline justify-between gap-2"><p class="text-xs font-semibold sy-primary">為什麼要先量，再決定休息多久？</p><span class="text-[11px] sy-muted">三種休息時間比較</span></div>
+                      <div id="a3-comp-box" style="display:none!important" class="hidden space-y-2 border-t sy-border pt-3">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2"><p class="text-xs font-semibold sy-primary"></p><span class="text-[11px] sy-muted"></span></div>
                         <div class="grid gap-1.5 text-xs">
-                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border sy-border bg-[#f4f8fa]/50 px-2.5 py-1.5"><span class="font-medium sy-muted">休息太短</span><span class="sy-muted">血液還沒流回來，就又開始壓</span></div>
-                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border sy-border bg-[#f4f8fa]/50 px-2.5 py-1.5"><span class="font-medium sy-muted">休息太長</span><span class="sy-muted">血液早就流回來了，還在空等</span></div>
-                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2f7a78] bg-[#2f7a78]/10 px-2.5 py-1.5"><span class="font-semibold sy-primary">照量到的時間</span><span class="font-medium sy-primary">等血液流回來，再開始下一輪</span></div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border sy-border bg-[#f4f8fa]/50 px-2.5 py-1.5"><span class="font-medium sy-muted"></span><span class="sy-muted"></span></div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border sy-border bg-[#f4f8fa]/50 px-2.5 py-1.5"><span class="font-medium sy-muted"></span><span class="sy-muted"></span></div>
+                          <div class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#2f7a78] bg-[#2f7a78]/10 px-2.5 py-1.5"><span class="font-semibold sy-primary"></span><span class="font-medium sy-primary"></span></div>
                         </div>
                       </div>
                     </div>
@@ -810,7 +811,7 @@
           </figure>
 
           <div class="grid gap-x-10 gap-y-4 text-base leading-[1.85] opacity-90 md:grid-cols-2">
-            <p>休息太短，血液還沒流回來就又開始壓；休息太長，又白白空等。所以機器會在每次開機、壓完第一輪後，用中段氣囊輕輕貼著小腿（不加壓），自動量出這次需要的時間。</p>
+            <p>機器會在每次開機、壓完第一輪後，用中段氣囊輕輕貼著小腿（不加壓），量出這次的休息時間。</p>
             <p>量好之後，中段氣囊會完全鬆開，之後每一輪都照這個時間休息。每次開機只量一次，不會改變原本設定的壓力。這項偵測只用來設定休息時間，不作為醫療診斷。</p>
           </div>
         </div>
@@ -822,7 +823,7 @@
       <div class="sy-pad mx-auto max-w-5xl px-5 sm:px-8">
         <h2 class="sy-h2 text-2xl font-medium">03　使用前想知道</h2>
         <div class="mt-6 grid gap-4 md:grid-cols-2">
-          <div class="sy-panel p-5"><p class="text-base font-semibold sy-primary">會不會壓得很痛？</p><p class="mt-2 text-sm leading-[1.8] opacity-90">機器會持續偵測氣囊的壓力，到達設定值就停止充氣，不會越壓越緊。</p></div>
+          <div class="sy-panel p-5"><p class="text-base font-semibold sy-primary">會不會壓得很痛？</p><p class="mt-2 text-sm leading-[1.8] opacity-90">每個人的感受不同。機器到達設定的壓力就會停止充氣；覺得痛請先停止使用，並告訴醫師或護理師。</p></div>
           <div class="sy-panel p-5"><p class="text-base font-semibold sy-primary">使用中覺得不舒服怎麼辦？</p><p class="mt-2 text-sm leading-[1.8] opacity-90">請先停止使用，並告訴醫師或護理師。</p></div>
           <div class="sy-panel p-5"><p class="text-base font-semibold sy-primary">一次用多久？一天用幾次？</p><p class="mt-2 text-sm leading-[1.8] opacity-90">每個人的狀況不同，請依醫師或護理師的建議使用。</p></div>
           <div class="sy-panel p-5"><p class="text-base font-semibold sy-primary">我適合用嗎？</p><p class="mt-2 text-sm leading-[1.8] opacity-90">是否適合使用，請先詢問醫師或護理師。</p></div>
@@ -834,26 +835,7 @@
       </div>
     </section>
 
-    <!-- 04: 相關研究與參考文獻 -->
-    <section class="sy-surface-muted py-10 md:py-12">
-      <div class="sy-pad mx-auto max-w-5xl px-5 sm:px-8">
-        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] sy-muted">
-          <span class="inline-block h-px w-6 sy-accent-bg"></span>Research &amp; References
-        </span>
-        <h2 class="mt-2.5 text-xl font-medium">相關研究與參考文獻</h2>
-        <p class="mt-3 max-w-[52em] text-sm leading-[1.8] opacity-80">
-          想進一步了解的讀者，可以參考以下文獻整理：
-        </p>
-        <ul class="mt-4 space-y-2.5 border-t sy-border pt-4 text-[15px]">
-          <li><a href="https://www.muxin-care.com/publications/1702514" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-80">間歇性充氣加壓的生理機轉與臨床研究 ↗</a></li>
-          <li><a href="https://www.muxin-care.com/publications/1702619" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-80">多氣囊配置與梯度壓力研究 ↗</a></li>
-          <li><a href="https://www.muxin-care.com/publications/1702655" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-80">靜脈回填時間與加壓週期研究 ↗</a></li>
-        </ul>
-        <p class="mt-5 max-w-[52em] text-xs leading-relaxed sy-muted">
-          各研究使用的設備與條件不同，資料僅供了解原理參考。
-        </p>
-      </div>
-    </section>
+    
   </div>
 
   <script src="assets/js/ipc-animations.js"></script>

@@ -65,10 +65,10 @@ export function LegsContent({ html, sticky = true }: { html: string; sticky?: bo
       {sticky && (
         <div className="sticky-cta" role="region" aria-label="聯絡我們">
           <a data-cta-pos="sticky" href={PHONE_HREF}>
-            免費電話諮詢
+            電話詢問
           </a>
           <a className="l" data-cta-pos="sticky" href={LINE_URL}>
-            LINE 留言詢問
+            LINE 留言
           </a>
         </div>
       )}
