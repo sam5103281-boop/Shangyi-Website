@@ -27,7 +27,8 @@ jobs:
           node-version: 22
 
       - name: Block search engines on the preview
-        run: printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
