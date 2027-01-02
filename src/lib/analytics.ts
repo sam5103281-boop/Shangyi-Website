@@ -172,6 +172,7 @@ export function installContactLinkTracking(): () => void {
     hit.params = {
       link_url: sanitizeLinkUrl(href),
       link_text: cleanText(link.textContent || link.getAttribute("aria-label")),
+      cta_position: link.getAttribute("data-cta-pos") ?? undefined,
       ...pageContext(),
     };
 

@@ -1,0 +1,52 @@
+name: Preview Draft on Cloudflare
+
+# 草稿分支推送後產生預覽網址。只「上傳版本」，不會切換正式官網的流量。
+on:
+  push:
+    branches: ["draft/**"]
+
+concurrency:
+  group: cloudflare-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Block search engines on the preview
+        run: printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build website
+        run: bun run build
+
+      - name: Upload preview version (no production traffic)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -o pipefail
+          ALIAS=$(printf '%s' "${BRANCH#draft/}" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9' '-' | cut -c1-40 | sed 's/^[^a-z]*//; s/-*$//')
+          npx --yes wrangler@4.110.0 versions upload --config wrangler.jsonc \
+            --preview-alias "$ALIAS" --message "Preview of $BRANCH" 2>&1 | tee /tmp/preview.log
+          {
+            echo "## 預覽網址"
+            grep -Eo 'https://[^ ]+workers\.dev' /tmp/preview.log | sort -u | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"

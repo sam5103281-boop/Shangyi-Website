@@ -10,6 +10,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
+import { LEGS_BASE, legsArticles } from "@/data/legs";
 
 type Entry = {
   title: string;
@@ -78,6 +79,18 @@ const entries: Entry[] = [
     to: "/education/device/compression-sock-faq",
     keywords: "compression sock faq",
   },
+  {
+    group: "衛教文章",
+    title: "腿部循環衛教專區",
+    to: LEGS_BASE,
+    keywords: "legs circulation 腿腫 水腫",
+  },
+  ...legsArticles.map((a) => ({
+    group: "衛教文章",
+    title: a.title,
+    to: `${LEGS_BASE}/${a.slug}`,
+    keywords: a.slug,
+  })),
 ];
 
 export function SiteSearch({ className }: { className?: string }) {
