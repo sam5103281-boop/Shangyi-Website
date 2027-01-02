@@ -40,14 +40,13 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         entries.push(
           { path: LEGS_BASE, changefreq: "weekly", priority: "0.8" },
-          { path: `${LEGS_BASE}/how-ipc-works`, changefreq: "monthly", priority: "0.6" },
           { path: "/care/ipc", changefreq: "monthly", priority: "0.6" },
         );
         for (const a of legsArticles) {
-          entries.push(
-            { path: `${LEGS_BASE}/${a.slug}`, changefreq: "monthly", priority: "0.7" },
-            { path: `${LEGS_BASE}/pro/${a.slug}`, changefreq: "monthly", priority: "0.5" },
-          );
+          entries.push({ path: `${LEGS_BASE}/${a.slug}`, changefreq: "monthly", priority: "0.7" });
+          if (a.hasPro) {
+            entries.push({ path: `${LEGS_BASE}/pro/${a.slug}`, changefreq: "monthly", priority: "0.5" });
+          }
         }
 
         for (const category of medicalCategories) {

@@ -33,7 +33,6 @@ import { Route as EducationDiabetesComplicationRisksRouteImport } from './routes
 import { Route as EducationDiabetesEyeComplicationsRouteImport } from './routes/education.diabetes.eye-complications'
 import { Route as EducationLegsIndexRouteImport } from './routes/education.legs.index'
 import { Route as EducationLegsSlugRouteImport } from './routes/education.legs.$slug'
-import { Route as EducationLegsHowIpcWorksRouteImport } from './routes/education.legs.how-ipc-works'
 import { Route as EducationPostpartumPePreventionRouteImport } from './routes/education.postpartum.pe-prevention'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as ProductsCategoryIndexRouteImport } from './routes/products.$category.index'
@@ -170,12 +169,6 @@ const EducationLegsSlugRoute = EducationLegsSlugRouteImport.update({
   path: '/education/legs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EducationLegsHowIpcWorksRoute =
-  EducationLegsHowIpcWorksRouteImport.update({
-    id: '/education/legs/how-ipc-works',
-    path: '/education/legs/how-ipc-works',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const EducationPostpartumPePreventionRoute =
   EducationPostpartumPePreventionRouteImport.update({
     id: '/education/postpartum/pe-prevention',
@@ -256,7 +249,6 @@ export interface FileRoutesByFullPath {
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
   '/education/legs/$slug': typeof EducationLegsSlugRoute
-  '/education/legs/how-ipc-works': typeof EducationLegsHowIpcWorksRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
@@ -290,7 +282,6 @@ export interface FileRoutesByTo {
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
   '/education/legs/$slug': typeof EducationLegsSlugRoute
-  '/education/legs/how-ipc-works': typeof EducationLegsHowIpcWorksRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
@@ -328,7 +319,6 @@ export interface FileRoutesById {
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
   '/education/legs/$slug': typeof EducationLegsSlugRoute
-  '/education/legs/how-ipc-works': typeof EducationLegsHowIpcWorksRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
@@ -367,7 +357,6 @@ export interface FileRouteTypes {
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
     | '/education/legs/$slug'
-    | '/education/legs/how-ipc-works'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
@@ -401,7 +390,6 @@ export interface FileRouteTypes {
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
     | '/education/legs/$slug'
-    | '/education/legs/how-ipc-works'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
@@ -438,7 +426,6 @@ export interface FileRouteTypes {
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
     | '/education/legs/$slug'
-    | '/education/legs/how-ipc-works'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
@@ -473,7 +460,6 @@ export interface RootRouteChildren {
   EducationDiabetesComplicationRisksRoute: typeof EducationDiabetesComplicationRisksRoute
   EducationDiabetesEyeComplicationsRoute: typeof EducationDiabetesEyeComplicationsRoute
   EducationLegsSlugRoute: typeof EducationLegsSlugRoute
-  EducationLegsHowIpcWorksRoute: typeof EducationLegsHowIpcWorksRoute
   EducationPostpartumPePreventionRoute: typeof EducationPostpartumPePreventionRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   EducationLegsIndexRoute: typeof EducationLegsIndexRoute
@@ -653,13 +639,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationLegsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/education/legs/how-ipc-works': {
-      id: '/education/legs/how-ipc-works'
-      path: '/education/legs/how-ipc-works'
-      fullPath: '/education/legs/how-ipc-works'
-      preLoaderRoute: typeof EducationLegsHowIpcWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/education/postpartum/pe-prevention': {
       id: '/education/postpartum/pe-prevention'
       path: '/education/postpartum/pe-prevention'
@@ -800,7 +779,6 @@ const rootRouteChildren: RootRouteChildren = {
   EducationDiabetesEyeComplicationsRoute:
     EducationDiabetesEyeComplicationsRoute,
   EducationLegsSlugRoute: EducationLegsSlugRoute,
-  EducationLegsHowIpcWorksRoute: EducationLegsHowIpcWorksRoute,
   EducationPostpartumPePreventionRoute: EducationPostpartumPePreventionRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   EducationLegsIndexRoute: EducationLegsIndexRoute,

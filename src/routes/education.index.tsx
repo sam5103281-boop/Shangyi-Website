@@ -146,7 +146,6 @@ const topics: Topic[] = [
         href: "/education/device/compression-sock-faq",
         image: "/__l5e/assets-v1/22904886-003f-46ae-9050-6d1bee0e202b/compression-socks.png",
       },
-      ...legsCards("device"),
     ],
   },
 ];
