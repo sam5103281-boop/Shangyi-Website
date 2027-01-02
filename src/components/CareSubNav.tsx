@@ -4,6 +4,7 @@ const items = [
   { to: "/care", label: "總覽", en: "Overview" },
   { to: "/care/professional", label: "專業照護", en: "Professional" },
   { to: "/care/faq", label: "衛教 Q&A", en: "Education Q&A" },
+  { to: "/care/ipc", label: "認識 IPC", en: "About IPC" },
   { to: "/care/referral", label: "轉介流程", en: "Referral" },
 ] as const;
 

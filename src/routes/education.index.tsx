@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import postpartumCover from "@/assets/parenthood-pregnancy.jpg.asset.json";
 import { socialImageMeta } from "@/lib/seo";
 import educationCover from "@/assets/circulation-veins.png.asset.json";
+import { LEGS_BASE, legsArticles, type LegsTopic } from "@/data/legs";
 
 
 export const Route = createFileRoute("/education/")({
@@ -44,6 +45,17 @@ type Topic = {
   articles: Article[];
 };
 
+/** 腿部循環衛教專區的文章，依主題放進專欄。 */
+const legsCards = (topic: LegsTopic): Article[] =>
+  legsArticles
+    .filter((a) => a.topic === topic)
+    .map((a) => ({
+      title: a.title,
+      excerpt: a.excerpt,
+      href: `${LEGS_BASE}/${a.slug}`,
+      image: a.image,
+    }));
+
 const topics: Topic[] = [
   {
     slug: "postpartum",
@@ -81,7 +93,24 @@ const topics: Topic[] = [
         href: "/education/circulation/leg-vein-care",
         image: "/__l5e/assets-v1/755162bb-721f-4b78-960f-127a86a6d43e/leg-massage.jpg",
       },
+      ...legsCards("circulation"),
     ],
+  },
+  {
+    slug: "surgery",
+    name: "手術前後與住院",
+    en: "Before & After Surgery",
+    desc: "手術後腿腫、膝關節置換、住院期間的血栓預防與靜脈曲張術後照護。",
+    cover: "/education-legs/img/postop-swelling-2.webp",
+    articles: legsCards("surgery"),
+  },
+  {
+    slug: "caregiver",
+    name: "長輩與家人照顧",
+    en: "Family Caregiving",
+    desc: "爸媽腳腫、家人長期臥床或活動不便時，家屬可以怎麼觀察與照顧。",
+    cover: "/education-legs/img/caregiver-parents-2.webp",
+    articles: legsCards("caregiver"),
   },
   {
     slug: "diabetes",
@@ -148,6 +177,26 @@ function EducationPage() {
               </a>
             ))}
           </nav>
+          <Link
+            to="/education/legs"
+            className="mt-8 flex flex-col gap-5 border border-hairline bg-surface p-5 transition-colors hover:border-accent sm:flex-row sm:items-center"
+          >
+            <img
+              src="/education-legs/img/caregiver-parents-2.webp"
+              alt=""
+              width={1280}
+              height={720}
+              className="aspect-[16/9] w-full object-cover sm:w-56"
+            />
+            <span>
+              <span className="block font-display text-xl text-foreground">
+                腿部循環衛教專區
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                腿為什麼會腫、該看哪一科、開完刀怎麼照顧。從原理到照護，依順序閱讀。
+              </span>
+            </span>
+          </Link>
         </div>
       </section>
 
