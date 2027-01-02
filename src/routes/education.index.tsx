@@ -191,7 +191,7 @@ function EducationPage() {
             />
             <span>
               <span className="block font-display text-xl text-foreground">
-                腿部循環衛教專區（20 篇）
+                腿部循環衛教專區
               </span>
               <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
                 腿為什麼會腫、該看哪一科、開完刀怎麼照顧。從原理到照護，依順序閱讀。

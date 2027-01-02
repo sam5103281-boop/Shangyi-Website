@@ -1,4 +1,4 @@
-/** 腿部循環衛教專區：20 篇文章的目錄。內文在 ./pages/*.json（pro- 開頭為專業版）。 */
+/** 腿部循環衛教專區：文章目錄。內文在 ./pages/*.json（pro- 開頭為專業版）。 */
 export type LegsTopic = "circulation" | "surgery" | "caregiver" | "device";
 
 export interface LegsArticle {
