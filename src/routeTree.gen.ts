@@ -18,7 +18,6 @@ import { Route as SiteIndexRouteImport } from './routes/site-index'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as CareIndexRouteImport } from './routes/care.index'
 import { Route as CareFaqRouteImport } from './routes/care.faq'
-import { Route as CareIpcRouteImport } from './routes/care.ipc'
 import { Route as CareProfessionalRouteImport } from './routes/care.professional'
 import { Route as CareReferralRouteImport } from './routes/care.referral'
 import { Route as EducationIndexRouteImport } from './routes/education.index'
@@ -31,15 +30,12 @@ import { Route as EducationCirculationLegVeinCareRouteImport } from './routes/ed
 import { Route as EducationDeviceCompressionSockFaqRouteImport } from './routes/education.device.compression-sock-faq'
 import { Route as EducationDiabetesComplicationRisksRouteImport } from './routes/education.diabetes.complication-risks'
 import { Route as EducationDiabetesEyeComplicationsRouteImport } from './routes/education.diabetes.eye-complications'
-import { Route as EducationLegsIndexRouteImport } from './routes/education.legs.index'
-import { Route as EducationLegsSlugRouteImport } from './routes/education.legs.$slug'
 import { Route as EducationPostpartumPePreventionRouteImport } from './routes/education.postpartum.pe-prevention'
 import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as ProductsCategoryIndexRouteImport } from './routes/products.$category.index'
 import { Route as ProductsCategorySlugRouteImport } from './routes/products.$category.$slug'
 import { Route as ProductsSupplementsIndexRouteImport } from './routes/products.supplements.index'
 import { Route as ProductsSupplementsSlugRouteImport } from './routes/products.supplements.$slug'
-import { Route as EducationLegsProSlugRouteImport } from './routes/education.legs.pro.$slug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
@@ -87,11 +83,6 @@ const CareIndexRoute = CareIndexRouteImport.update({
 const CareFaqRoute = CareFaqRouteImport.update({
   id: '/care/faq',
   path: '/care/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CareIpcRoute = CareIpcRouteImport.update({
-  id: '/care/ipc',
-  path: '/care/ipc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareProfessionalRoute = CareProfessionalRouteImport.update({
@@ -159,16 +150,6 @@ const EducationDiabetesEyeComplicationsRoute =
     path: '/education/diabetes/eye-complications',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EducationLegsIndexRoute = EducationLegsIndexRouteImport.update({
-  id: '/education/legs/',
-  path: '/education/legs/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EducationLegsSlugRoute = EducationLegsSlugRouteImport.update({
-  id: '/education/legs/$slug',
-  path: '/education/legs/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const EducationPostpartumPePreventionRoute =
   EducationPostpartumPePreventionRouteImport.update({
     id: '/education/postpartum/pe-prevention',
@@ -201,11 +182,6 @@ const ProductsSupplementsSlugRoute = ProductsSupplementsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProductsSupplementsRoute,
 } as any)
-const EducationLegsProSlugRoute = EducationLegsProSlugRouteImport.update({
-  id: '/education/legs/pro/$slug',
-  path: '/education/legs/pro/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LovableEmailQueueProcessRoute =
   LovableEmailQueueProcessRouteImport.update({
     id: '/lovable/email/queue/process',
@@ -234,7 +210,6 @@ export interface FileRoutesByFullPath {
   '/site-index': typeof SiteIndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/care/faq': typeof CareFaqRoute
-  '/care/ipc': typeof CareIpcRoute
   '/care/professional': typeof CareProfessionalRoute
   '/care/referral': typeof CareReferralRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -248,15 +223,12 @@ export interface FileRoutesByFullPath {
   '/education/device/compression-sock-faq': typeof EducationDeviceCompressionSockFaqRoute
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
-  '/education/legs/$slug': typeof EducationLegsSlugRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
   '/products/supplements/$slug': typeof ProductsSupplementsSlugRoute
-  '/education/legs/': typeof EducationLegsIndexRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
   '/products/supplements/': typeof ProductsSupplementsIndexRoute
-  '/education/legs/pro/$slug': typeof EducationLegsProSlugRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -269,7 +241,6 @@ export interface FileRoutesByTo {
   '/site-index': typeof SiteIndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/care/faq': typeof CareFaqRoute
-  '/care/ipc': typeof CareIpcRoute
   '/care/professional': typeof CareProfessionalRoute
   '/care/referral': typeof CareReferralRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -281,15 +252,12 @@ export interface FileRoutesByTo {
   '/education/device/compression-sock-faq': typeof EducationDeviceCompressionSockFaqRoute
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
-  '/education/legs/$slug': typeof EducationLegsSlugRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
   '/products/supplements/$slug': typeof ProductsSupplementsSlugRoute
-  '/education/legs': typeof EducationLegsIndexRoute
   '/products/$category': typeof ProductsCategoryIndexRoute
   '/products/supplements': typeof ProductsSupplementsIndexRoute
-  '/education/legs/pro/$slug': typeof EducationLegsProSlugRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -304,7 +272,6 @@ export interface FileRoutesById {
   '/site-index': typeof SiteIndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/care/faq': typeof CareFaqRoute
-  '/care/ipc': typeof CareIpcRoute
   '/care/professional': typeof CareProfessionalRoute
   '/care/referral': typeof CareReferralRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -318,15 +285,12 @@ export interface FileRoutesById {
   '/education/device/compression-sock-faq': typeof EducationDeviceCompressionSockFaqRoute
   '/education/diabetes/complication-risks': typeof EducationDiabetesComplicationRisksRoute
   '/education/diabetes/eye-complications': typeof EducationDiabetesEyeComplicationsRoute
-  '/education/legs/$slug': typeof EducationLegsSlugRoute
   '/education/postpartum/pe-prevention': typeof EducationPostpartumPePreventionRoute
   '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/products/$category/$slug': typeof ProductsCategorySlugRoute
   '/products/supplements/$slug': typeof ProductsSupplementsSlugRoute
-  '/education/legs/': typeof EducationLegsIndexRoute
   '/products/$category/': typeof ProductsCategoryIndexRoute
   '/products/supplements/': typeof ProductsSupplementsIndexRoute
-  '/education/legs/pro/$slug': typeof EducationLegsProSlugRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
@@ -342,7 +306,6 @@ export interface FileRouteTypes {
     | '/site-index'
     | '/sitemap.xml'
     | '/care/faq'
-    | '/care/ipc'
     | '/care/professional'
     | '/care/referral'
     | '/email/unsubscribe'
@@ -356,15 +319,12 @@ export interface FileRouteTypes {
     | '/education/device/compression-sock-faq'
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
-    | '/education/legs/$slug'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
     | '/products/supplements/$slug'
-    | '/education/legs/'
     | '/products/$category/'
     | '/products/supplements/'
-    | '/education/legs/pro/$slug'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -377,7 +337,6 @@ export interface FileRouteTypes {
     | '/site-index'
     | '/sitemap.xml'
     | '/care/faq'
-    | '/care/ipc'
     | '/care/professional'
     | '/care/referral'
     | '/email/unsubscribe'
@@ -389,15 +348,12 @@ export interface FileRouteTypes {
     | '/education/device/compression-sock-faq'
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
-    | '/education/legs/$slug'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
     | '/products/supplements/$slug'
-    | '/education/legs'
     | '/products/$category'
     | '/products/supplements'
-    | '/education/legs/pro/$slug'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -411,7 +367,6 @@ export interface FileRouteTypes {
     | '/site-index'
     | '/sitemap.xml'
     | '/care/faq'
-    | '/care/ipc'
     | '/care/professional'
     | '/care/referral'
     | '/email/unsubscribe'
@@ -425,15 +380,12 @@ export interface FileRouteTypes {
     | '/education/device/compression-sock-faq'
     | '/education/diabetes/complication-risks'
     | '/education/diabetes/eye-complications'
-    | '/education/legs/$slug'
     | '/education/postpartum/pe-prevention'
     | '/lovable/email/suppression'
     | '/products/$category/$slug'
     | '/products/supplements/$slug'
-    | '/education/legs/'
     | '/products/$category/'
     | '/products/supplements/'
-    | '/education/legs/pro/$slug'
     | '/lovable/email/queue/process'
     | '/lovable/email/transactional/preview'
     | '/lovable/email/transactional/send'
@@ -448,7 +400,6 @@ export interface RootRouteChildren {
   SiteIndexRoute: typeof SiteIndexRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CareFaqRoute: typeof CareFaqRoute
-  CareIpcRoute: typeof CareIpcRoute
   CareProfessionalRoute: typeof CareProfessionalRoute
   CareReferralRoute: typeof CareReferralRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
@@ -459,11 +410,8 @@ export interface RootRouteChildren {
   EducationDeviceCompressionSockFaqRoute: typeof EducationDeviceCompressionSockFaqRoute
   EducationDiabetesComplicationRisksRoute: typeof EducationDiabetesComplicationRisksRoute
   EducationDiabetesEyeComplicationsRoute: typeof EducationDiabetesEyeComplicationsRoute
-  EducationLegsSlugRoute: typeof EducationLegsSlugRoute
   EducationPostpartumPePreventionRoute: typeof EducationPostpartumPePreventionRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
-  EducationLegsIndexRoute: typeof EducationLegsIndexRoute
-  EducationLegsProSlugRoute: typeof EducationLegsProSlugRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
@@ -532,13 +480,6 @@ declare module '@tanstack/react-router' {
       path: '/care/faq'
       fullPath: '/care/faq'
       preLoaderRoute: typeof CareFaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/care/ipc': {
-      id: '/care/ipc'
-      path: '/care/ipc'
-      fullPath: '/care/ipc'
-      preLoaderRoute: typeof CareIpcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/care/professional': {
@@ -625,20 +566,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EducationDiabetesEyeComplicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/education/legs/': {
-      id: '/education/legs/'
-      path: '/education/legs'
-      fullPath: '/education/legs/'
-      preLoaderRoute: typeof EducationLegsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/education/legs/$slug': {
-      id: '/education/legs/$slug'
-      path: '/education/legs/$slug'
-      fullPath: '/education/legs/$slug'
-      preLoaderRoute: typeof EducationLegsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/education/postpartum/pe-prevention': {
       id: '/education/postpartum/pe-prevention'
       path: '/education/postpartum/pe-prevention'
@@ -680,13 +607,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/products/supplements/$slug'
       preLoaderRoute: typeof ProductsSupplementsSlugRouteImport
       parentRoute: typeof ProductsSupplementsRoute
-    }
-    '/education/legs/pro/$slug': {
-      id: '/education/legs/pro/$slug'
-      path: '/education/legs/pro/$slug'
-      fullPath: '/education/legs/pro/$slug'
-      preLoaderRoute: typeof EducationLegsProSlugRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/lovable/email/queue/process': {
       id: '/lovable/email/queue/process'
@@ -763,7 +683,6 @@ const rootRouteChildren: RootRouteChildren = {
   SiteIndexRoute: SiteIndexRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   CareFaqRoute: CareFaqRoute,
-  CareIpcRoute: CareIpcRoute,
   CareProfessionalRoute: CareProfessionalRoute,
   CareReferralRoute: CareReferralRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
@@ -778,11 +697,8 @@ const rootRouteChildren: RootRouteChildren = {
     EducationDiabetesComplicationRisksRoute,
   EducationDiabetesEyeComplicationsRoute:
     EducationDiabetesEyeComplicationsRoute,
-  EducationLegsSlugRoute: EducationLegsSlugRoute,
   EducationPostpartumPePreventionRoute: EducationPostpartumPePreventionRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
-  EducationLegsIndexRoute: EducationLegsIndexRoute,
-  EducationLegsProSlugRoute: EducationLegsProSlugRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,

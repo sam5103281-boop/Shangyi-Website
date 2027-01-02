@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { medicalCategories } from "@/data/medical";
 import { supplements } from "@/data/supplements";
-import { LEGS_BASE, legsArticles } from "@/data/legs";
 
 const BASE_URL = "https://www.shangyi-care.com";
 
@@ -37,17 +36,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/care/professional", changefreq: "monthly", priority: "0.7" },
           { path: "/care/faq", changefreq: "monthly", priority: "0.7" },
         ];
-
-        entries.push(
-          { path: LEGS_BASE, changefreq: "weekly", priority: "0.8" },
-          { path: "/care/ipc", changefreq: "monthly", priority: "0.6" },
-        );
-        for (const a of legsArticles) {
-          entries.push({ path: `${LEGS_BASE}/${a.slug}`, changefreq: "monthly", priority: "0.7" });
-          if (a.hasPro) {
-            entries.push({ path: `${LEGS_BASE}/pro/${a.slug}`, changefreq: "monthly", priority: "0.5" });
-          }
-        }
 
         for (const category of medicalCategories) {
           entries.push({

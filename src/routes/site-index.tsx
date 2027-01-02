@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { medicalCategories } from "@/data/medical";
 import { supplements } from "@/data/supplements";
-import { LEGS_BASE, legsArticles } from "@/data/legs";
 
 const URL = "https://www.shangyi-care.com/site-index";
 const TITLE = "網站地圖｜上怡生技醫藥有限公司 SHANG YI BIOPHARMA";
@@ -40,8 +39,6 @@ const educationPages: { to: string; label: string }[] = [
   { to: "/education/device/compression-sock-faq", label: "壓力襪常見問題" },
   { to: "/education/circulation/leg-vein-care", label: "下肢靜脈保養" },
   { to: "/education/circulation/dvt-pe-symptoms", label: "深層靜脈栓塞與肺栓塞徵兆" },
-  { to: LEGS_BASE, label: "腿部循環衛教專區" },
-  ...legsArticles.map((a) => ({ to: `${LEGS_BASE}/${a.slug}`, label: a.title })),
 ];
 
 const carePages: { to: string; label: string }[] = [
